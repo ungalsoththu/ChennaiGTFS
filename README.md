@@ -13,8 +13,8 @@
 | CMRL Metro | [cmrl-gtfs.zip](data/cmrl-gtfs.zip) | 28 routes, real timetable, shapes, zone fares (see caveat) |
 | Suburban rail | [srr-gtfs.zip](data/srr-gtfs.zip) | 763 services, 708 stations, pathways, Beach–Tambaram + Avadi–Arakkonam |
 | Chennai One — MTC buses | [chennai-one-mtc-gtfs.zip](data/chennai-one-mtc-gtfs.zip) | 1,120 routes, 52,605 trips, 3,831 stops, road-matched shapes |
-| Chennai One — CMRL Metro | [chennai-one-cmrl-gtfs.zip](data/chennai-one-cmrl-gtfs.zip) | 749 trips with per-station times (Oct 2026), track shapes, zone fares |
-| Chennai One — Suburban rail | [chennai-one-suburban-gtfs.zip](data/chennai-one-suburban-gtfs.zip) | 756 trains, weekday + Sunday days, a track shape per trip |
+| Chennai One — CMRL Metro | [chennai-one-cmrl-gtfs.zip](data/chennai-one-cmrl-gtfs.zip) | Blue + Green (749 trips, per-station times, Oct 2026) and the **Yellow Line** (Poonamallee Bypass–Vadapalani, 11 stations, CMRL's service bands); track shapes, zone fares |
+| Chennai One — Suburban rail + MRTS | [chennai-one-suburban-gtfs.zip](data/chennai-one-suburban-gtfs.zip) | 756 trains, weekday + Sunday days, a track shape per trip, Second/First Class fares per station pair (GTFS-Fares v2) |
 
 The three **Chennai One** feeds are a second, independent collection (Reclaim Chennai), with their own ids, beside the feeds above; see [`data/chennai-one/README.md`](data/chennai-one/README.md).
 

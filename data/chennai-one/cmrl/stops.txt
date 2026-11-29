@@ -293,3 +293,23 @@ ENT_203_6,,Nehru Park entrance B2,B2 Entrance Staircase (Near By Escalator),13.0
 ENT_202_3,,Egmore Metro entrance B1,B1 Entrance Staircase & Physically Challenged Ramp ( Near By Lift),13.0791643333333,80.2613901361111,,2,STN_SEG
 ENT_202_4,,Egmore Metro entrance A1,A1 Entrance Staircase (Near By Escalator),13.0789100888889,80.2615416,,2,STN_SEG
 ENT_202_5,,Egmore Metro entrance B2,B2 Entrance Staircase (Near By Escalator Dn/Up),13.0795756777778,80.2613894,,2,STN_SEG
+S00042,PRJ,Porur Junction,,13.035546,80.156969,PRJ,0,STN_PRJ
+STN_PRJ,PRJ,Porur Junction,,13.035546,80.156969,,1,
+S00043,PBP,Porur Bypass,,13.036644,80.149605,PBP,0,STN_PBP
+STN_PBP,PBP,Porur Bypass,,13.036644,80.149605,,1,
+S00044,THL,Thelliyaragaram,,13.036639,80.141692,THL,0,STN_THL
+STN_THL,THL,Thelliyaragaram,,13.036639,80.141692,,1,
+S00045,IYP,Iyappanthangal,,13.038136,80.134761,IYP,0,STN_IYP
+STN_IYP,IYP,Iyappanthangal,,13.038136,80.134761,,1,
+S00046,KPM,Kattupakkam,,13.041724,80.125144,KPM,0,STN_KPM
+STN_KPM,KPM,Kattupakkam,,13.041724,80.125144,,1,
+S00047,KUC,Kumananchavadi,,13.045271,80.118501,KUC,0,STN_KUC
+STN_KUC,KUC,Kumananchavadi,,13.045271,80.118501,,1,
+S00048,KAC,Karayanchavadi,,13.046569,80.110164,KAC,0,STN_KAC
+STN_KAC,KAC,Karayanchavadi,,13.046569,80.110164,,1,
+S00049,MUL,Poonamallee Government Hospital,,13.049458,80.102516,MUL,0,STN_MUL
+STN_MUL,MUL,Poonamallee Government Hospital,,13.049458,80.102516,,1,
+S00050,POO,Poonamallee Bus Stand,,13.050668,80.095159,POO,0,STN_POO
+STN_POO,POO,Poonamallee Bus Stand,,13.050668,80.095159,,1,
+S00051,POB,Poonamallee Bypass,,13.047273,80.081909,POB,0,STN_POB
+STN_POB,POB,Poonamallee Bypass,,13.047273,80.081909,,1,

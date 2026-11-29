@@ -748,3 +748,7 @@ trip_id,route_id,service_id,direction_id,shape_id,trip_headsign,service_tier,veh
 0173114_WD,Green,Regular,1,shp_73883_2,ST.THOMAS MOUNT - PURATCHI THALAIVAR DR.M.G.RAMACHANDRAN CENTRAL METRO,ORDINARY,,0,
 0171819_WD,Green,Regular,1,shp_73883_2,ST.THOMAS MOUNT - PURATCHI THALAIVAR DR.M.G.RAMACHANDRAN CENTRAL METRO,ORDINARY,,0,
 0022801_WD,Green Direct,Regular,0,shp_14378_1,KOYAMBEDU - AIRPORT,ORDINARY,,0,
+C4002_MonSat,Yellow,Yellow_MonSat,0,shp_C4002,Vadapalani,ORDINARY,,0,
+C4002_Sun,Yellow,Yellow_Sun,0,shp_C4002,Vadapalani,ORDINARY,,0,
+C4001_MonSat,Yellow,Yellow_MonSat,1,shp_C4001,Poonamallee Bypass,ORDINARY,,0,
+C4001_Sun,Yellow,Yellow_Sun,1,shp_C4001,Poonamallee Bypass,ORDINARY,,0,

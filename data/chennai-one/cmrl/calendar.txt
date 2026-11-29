@@ -1,2 +1,4 @@
 service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date
 Regular,1,1,1,1,1,1,1,20260101,20271231
+Yellow_MonSat,1,1,1,1,1,1,0,20261023,20271231
+Yellow_Sun,0,0,0,0,0,0,1,20261023,20271231

@@ -11,7 +11,7 @@ not merged into them.
 | Feed | Routes | Trips/day | Stops | Shape points | ZIP |
 |------|-------:|----------:|------:|-------------:|-----|
 | [`mtc/`](mtc) — MTC buses | 1,120 | 52,605 | 3,831 | 1,007,889 | [`chennai-one-mtc-gtfs.zip`](../chennai-one-mtc-gtfs.zip) |
-| [`cmrl/`](cmrl) — CMRL Metro | 3 | 749 | 41 | 4,787 | [`chennai-one-cmrl-gtfs.zip`](../chennai-one-cmrl-gtfs.zip) |
+| [`cmrl/`](cmrl) — CMRL Metro (Blue, Green, Yellow) | 4 | 749 + Yellow every 10–15 min | 51 | 5,047 | [`chennai-one-cmrl-gtfs.zip`](../chennai-one-cmrl-gtfs.zip) |
 | [`suburban/`](suburban) — Southern Railway suburban + MRTS | 753 | 576 Mon–Sat · 591 Sun | 105 | 160,847 | [`chennai-one-suburban-gtfs.zip`](../chennai-one-suburban-gtfs.zip) |
 
 Built from the Chennai One network snapshot published **17 October 2026** (app 3.6.0), with
@@ -86,19 +86,27 @@ as fares: of the 138 that can be checked, 130 equal the fare from the working's
 fare for such a journey is MTC's table at the number of stages travelled.
 
 **CMRL — [`fares/cmrl_fares.csv`](fares/cmrl_fares.csv).** Every station pair on the same
-line, both directions (1,122). `ordinary_adult` is the ticket fare — ₹10/20/30/40/50 by
+line, both directions (1,122, of which 110 on the Yellow Line). `ordinary_adult` is the ticket fare — ₹10/20/30/40/50 by
 CMRL's distance slabs (0–2, 2–5, 5–12, 12–21, 21+ km); `ordinary_app_price` is what the
 app charges, 20% less for a QR ticket. Journeys that change between the Blue and Green
 lines are not priced by the app's search; their 600 pairs come from CUMTA's published
 fare rules (`source` = `cumta`; the app price is the same 20% off). CUMTA's fares agree
 with every pair the app priced. The CMRL feed also carries them as standard
 `fare_attributes.txt` / `fare_rules.txt`, with each station's CMRL code as its `zone_id`.
+Journeys between the Yellow Line and Blue/Green stations were not priced and have no rule.
 
 **Suburban and MRTS — [`fares/suburban_fares.csv`](fares/suburban_fares.csv).** Every
 station pair a route serves, both directions (3,906): Second and First Class, adult and
 child. 854 pairs, mostly to and from Royapuram / Chennai Fort and on the Arakkonam and
 Kanchipuram branches, return no fare in the app on any route that serves them and are
 absent rather than guessed.
+
+The suburban feed carries these adult fares as **GTFS-Fares v2**: one area per station
+(`areas.txt`, `stop_areas.txt`, the station code as `area_id`), one product per class and
+price (`fare_products.txt`: `SECOND_CLASS_5` … `FIRST_CLASS_90`) and, in `fare_leg_rules.txt`,
+a Second Class rule for every priced pair plus a First Class rule where the pair has one
+(6,771 rules). Both classes are offered for the same journey, which `fare_rules.txt`
+cannot express. Child fares are in the CSV only.
 
 ## From CUMTA's published GTFS
 
@@ -177,11 +185,38 @@ operator's own, not interpolated.
   instead multiplies 52,000 real trips into 973,000.
 - Routes with nothing scheduled on them, trips with fewer than two stop times,
   and stops nothing calls at are dropped rather than published broken.
-- **Placeholder stations are dropped.** CMRL files its Phase-2 construction
-  stations under names like `[TEST]-0417` — ten of them along the Poonamallee
-  alignment, with real coordinates and a full timetable. They are not stations
-  anyone can board at, and publishing them would put an unbuilt line in the feed
-  as though it were in service.
+- **Placeholder stations were dropped.** Before the Yellow Line opened, CMRL filed its
+  stations under names like `[TEST]-0417`, with a trial timetable; they were left out
+  rather than published as a line in service. Since the 17 October 2026 snapshot they
+  carry their real names, and the line is published (see [CMRL Yellow Line](#cmrl-yellow-line)).
+
+## CMRL Yellow Line
+
+Poonamallee Bypass – Vadapalani (Phase II Corridor 4) opened on 11 October 2026 with
+**11 stations in service**: Poonamallee Bypass, Poonamallee Bus Stand, Poonamallee
+Government Hospital, Karayanchavadi, Kumananchavadi, Kattupakkam, Iyappanthangal,
+Thelliyaragaram, Porur Bypass, Porur Junction and Vadapalani. Trains run Porur Junction –
+Vadapalani without stopping; the six stations between (Alapakkam to Saligramam) are not
+open yet.
+
+- **Stations, order and run times:** Chennai One (routes C4002 outbound, C4001 back).
+  Its snapshot lists the line but has no timetable for it.
+- **Service:** CMRL's notice *Phase 2 Corridor 4 Stage 1A & 1B revised service timings*,
+  in force from 23 October 2026: 06:00–21:00 from both terminals; Monday–Saturday every
+  10 min 08:00–11:00 and 17:00–20:00 and every 15 min otherwise; Sundays every 15 min all
+  day. CMRL publishes headways, not departure times, so the line is in `frequencies.txt`
+  (`exact_times` = 0), one trip pattern per direction for Monday–Saturday (`Yellow_MonSat`)
+  and Sunday (`Yellow_Sun`). CMRL runs the Sunday service on holidays too; holidays are not
+  listed.
+- **Stop times:** each station's arrival is the previous one's plus Chennai One's run time,
+  with a 20 s dwell: 39.5 min end to end, 20 of them Porur Junction – Vadapalani.
+- **Shape:** OSM metro track, station to station.
+- **Stations:** the ten new ones get a platform stop and a parent station (`STN_<code>`,
+  the station code as `zone_id`). Chennai One gives the Yellow Line the same station code
+  and position as the Green Line's Vadapalani (SVA), so Yellow trips call at that stop.
+  No entrances yet: CUMTA's datasets predate the line.
+- **Fares:** all 110 station pairs on the line, from Chennai One's fare search (₹10–40
+  adult), in `fare_rules.txt` and `fares/cmrl_fares.csv`.
 
 ## MTC variants from MTC's commuter site
 
