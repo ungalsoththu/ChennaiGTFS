@@ -5,10 +5,31 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main, dev ]
+  workflow_dispatch:
 
 jobs:
   validate:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The unified feed (loose files at the root of data/): report only, as before.
+          - feed: data
+            report: gtfs-validation-report
+            strict: false
+          # The Chennai One feeds: the job fails on any ERROR notice.
+          # (The validator itself exits 0 whatever it finds, so without this check nothing ever fails.)
+          - feed: data/chennai-one/mtc
+            report: gtfs-validation-report-chennai-one-mtc
+            strict: true
+          - feed: data/chennai-one/cmrl
+            report: gtfs-validation-report-chennai-one-cmrl
+            strict: true
+          - feed: data/chennai-one/suburban
+            report: gtfs-validation-report-chennai-one-suburban
+            strict: true
+    name: validate (${{ matrix.feed }})
 
     steps:
     - name: Checkout code
@@ -18,10 +39,29 @@ jobs:
       run: mkdir -p validate/
 
     - name: Run GTFS Validator
-      run: docker run --rm -v ./:/work ghcr.io/mobilitydata/gtfs-validator:latest -c in -i /work/data/ -o /work/validate/
+      run: docker run --rm -v ./:/work ghcr.io/mobilitydata/gtfs-validator:latest -c in -i /work/${{ matrix.feed }}/ -o /work/validate/
+
+    - name: Summarise notices
+      run: |
+        {
+          echo "### ${{ matrix.feed }}"
+          echo
+          echo "| severity | code | notices |"
+          echo "|---|---|---:|"
+          jq -r '.notices | sort_by(.severity, .code) | .[] | "| \(.severity) | \(.code) | \(.totalNotices) |"' validate/report.json
+        } >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Fail on validator errors
+      if: matrix.strict
+      run: |
+        n=$(jq '[.notices[] | select(.severity == "ERROR") | .totalNotices] | add // 0' validate/report.json)
+        jq -r '.notices[] | select(.severity == "ERROR") | "::error::\(.code): \(.totalNotices)"' validate/report.json
+        echo "ERROR notices in ${{ matrix.feed }}: $n"
+        test "$n" -eq 0
 
     - name: Upload validation report
+      if: always()
       uses: actions/upload-artifact@v6
       with:
-        name: gtfs-validation-report
+        name: ${{ matrix.report }}
         path: validate/report.html

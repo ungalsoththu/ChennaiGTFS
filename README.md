@@ -12,6 +12,11 @@
 | MTC buses | [mtc-gtfs.zip](data/mtc-gtfs.zip) | 4,611 routes, 5.6k stops, real timetables |
 | CMRL Metro | [cmrl-gtfs.zip](data/cmrl-gtfs.zip) | 28 routes, real timetable, shapes, zone fares (see caveat) |
 | Suburban rail | [srr-gtfs.zip](data/srr-gtfs.zip) | 763 services, 708 stations, pathways, Beach–Tambaram + Avadi–Arakkonam |
+| Chennai One — MTC buses | [chennai-one-mtc-gtfs.zip](data/chennai-one-mtc-gtfs.zip) | 1,120 routes, 52,605 trips, 3,831 stops, road-matched shapes |
+| Chennai One — CMRL Metro | [chennai-one-cmrl-gtfs.zip](data/chennai-one-cmrl-gtfs.zip) | 749 trips with per-station times (Oct 2026), track shapes, zone fares |
+| Chennai One — Suburban rail | [chennai-one-suburban-gtfs.zip](data/chennai-one-suburban-gtfs.zip) | 756 trains, weekday + Sunday days, a track shape per trip |
+
+The three **Chennai One** feeds are a second, independent collection (Reclaim Chennai), with their own ids, beside the feeds above; see [`data/chennai-one/README.md`](data/chennai-one/README.md).
 
 ## Feed contents (v0.2.0)
 
@@ -31,6 +36,7 @@ IDs are prefixed per system in the unified feed: `MTC-`, `CMRL-`, `SRR-`.
 | MTC | MTC official app (route/timetable scrape) | 2026-04 (weekly updates until 2026-04-27) |
 | CMRL | [CUMTA Transit Data portal](https://test.cumta.org) (`CMRL gtfs.zip`) | 2026-10-04 |
 | SRR | [CUMTA Transit Data portal](https://test.cumta.org) (`Southern Railways.zip`) | 2026-10-04 |
+| Chennai One feeds (`data/chennai-one/`) | Chennai One app (CUMTA multimodal) snapshot of 2026-10-17; MTC variants it lacks from MTC's commuter site; station structure, CMRL fares and suburban service days from CUMTA's datasets | Reclaim Chennai, 2026-11-22 |
 
 **On CUMTA's portal:** CUMTA quietly publishes GTFS through a test subdomain with an encrypted API and no announcement — we mirrored the feeds here for preservation and access. The portal carries no explicit license; source files remain © their agencies (CMRL / Southern Railway). This repo's compilation is published under ODbL/PDDL with attribution.
 
@@ -49,6 +55,8 @@ data/
 ├── cmrl-gtfs.zip              ← CMRL only (CUMTA-derived)
 ├── srr-gtfs.zip               ← suburban rail only (CUMTA-derived)
 ├── mtc/ cmrl/ srr/ unified/   ← same feeds, unpacked
+├── chennai-one-*-gtfs.zip     ← Chennai One collection: MTC, CMRL, suburban
+├── chennai-one/               ← same, unpacked, plus fares/ tables
 └── *.txt                      ← unified feed, loose files
 scripts/
 └── harmonize_v02.py           ← reproducible merge (v0.1 → v0.2)
@@ -110,10 +118,10 @@ gtfs <- read_gtfs("https://github.com/ungalsoththu/ChennaiGTFS/raw/main/data/che
 
 ## Remaining gaps
 
-1. **MTC shapes** — still straight-line; CUMTA's MTC zip has a larger stop catalogue but placeholder times.
-2. **CMRL live schedule** — source calendar expired 2021; needs CMRL to publish current timetables.
+1. **MTC shapes** — still straight-line; CUMTA's MTC zip has a larger stop catalogue but placeholder times. *(Road-matched in [`data/chennai-one/mtc/`](data/chennai-one/mtc/).)*
+2. **CMRL live schedule** — source calendar expired 2021; needs CMRL to publish current timetables. *(Current per-station times in [`data/chennai-one/cmrl/`](data/chennai-one/cmrl/).)*
 3. **GTFS-Realtime** — none of the three agencies publish vehicle positions or trip updates.
-4. **MTC fare data** — no fare_attributes for buses yet.
+4. **MTC fare data** — no fare_attributes for buses yet. *(MTC's published stage fares in [`data/chennai-one/fares/`](data/chennai-one/fares/).)*
 
 ## Contributing
 
@@ -136,6 +144,8 @@ python3 scripts/harmonize_v02.py
 ## License
 
 Data compiled in this repo: [ODbL](https://opendatacommons.org/licenses/odbl/) / [PDDL](https://opendatacommons.org/licenses/pddl/) — attribute "UngalSoththu / ChennaiGTFS", keep derivatives open.
+
+`data/chennai-one/`: ODbL, attribute "Reclaim Chennai"; parts from CUMTA's datasets under the Government Open Data Licence – India.
 
 Mirrored source files (CMRL, SRR): © their respective agencies (CMRL, Southern Railway), retrieved via CUMTA's public Transit Data portal; mirrored here for preservation, research, and open access.
 
