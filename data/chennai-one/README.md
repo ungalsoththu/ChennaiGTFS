@@ -10,13 +10,14 @@ not merged into them.
 
 | Feed | Routes | Trips/day | Stops | Shape points | ZIP |
 |------|-------:|----------:|------:|-------------:|-----|
-| [`mtc/`](mtc) — MTC buses | 1,120 | 52,605 | 3,831 | 1,007,889 | [`chennai-one-mtc-gtfs.zip`](../chennai-one-mtc-gtfs.zip) |
+| [`mtc/`](mtc) — MTC buses | 1,120 | 52,649 | 3,831 | 1,007,889 | [`chennai-one-mtc-gtfs.zip`](../chennai-one-mtc-gtfs.zip) |
 | [`cmrl/`](cmrl) — CMRL Metro (Blue, Green, Yellow) | 4 | 749 + Yellow every 10–15 min | 51 | 5,047 | [`chennai-one-cmrl-gtfs.zip`](../chennai-one-cmrl-gtfs.zip) |
 | [`suburban/`](suburban) — Southern Railway suburban + MRTS | 753 | 576 Mon–Sat · 591 Sun | 105 | 160,847 | [`chennai-one-suburban-gtfs.zip`](../chennai-one-suburban-gtfs.zip) |
 
 Built from the Chennai One network snapshot published **17 October 2026** (app 3.6.0), with
 MTC route variants Chennai One lacks added from MTC's own commuter site (trips of
-22 November 2026, see [below](#mtc-variants-from-mtcs-commuter-site)); the feeds are valid
+22 November 2026, see [below](#mtc-variants-from-mtcs-commuter-site)) and AC trips timed to
+MTC's own A/C timetable (28 September 2026, see [below](#mtc-ac-trips-from-mtcs-ac-timetable)); the feeds are valid
 to 31 December 2027 and will be refreshed when CUMTA publishes a new snapshot.
 
 ## What these add
@@ -34,6 +35,28 @@ a track-matched shape for each trip, which `data/srr/` does not have.
 MTC trips also carry a `service_tier` column (ORDINARY, EXECUTIVE, EXPRESS, AC,
 SPECIAL, NON_AC) — the board type the operator runs the trip under. It is an
 extra column, ignored by any standard GTFS reader.
+
+### MTC AC trips from MTC's A/C timetable
+
+MTC publishes its A/C services schedule as a PDF
+([acservice.pdf](https://mtcbus.tn.gov.in/uploads/pdfs/acservice.pdf), edition of 28 September 2026):
+2,803 rows, which are 2,693 departures on 47 routes (every 29A and 40H departure is printed twice).
+Each departure is matched to a trip with the same route and ends, nearest time first:
+
+- 2,261 AC trips run at MTC's minute (56 of them were moved to it);
+- 63 trips leaving at an AC departure's minute were relabelled `service_tier` AC;
+- 44 departures with no trip were added as copies of the route's trip between the same ends
+  (trip ids ending `-ACT<hhmm>`).
+
+Every AC trip has `vehicle_fuel` electric, because MTC has no diesel AC bus.
+
+Not every departure maps onto its own route:
+
+- 283 departures already run in this feed under another route number (for example, MTC's 102X Island Ground
+  departures are on 102). They are left there.
+- 29 leave the same terminus at the same minute but end elsewhere.
+- 13 have no trip in the feed at all: 570 Island Ground → Koyambedu (10), 500P Cement Road → Chengalpet
+  (07:00, 16:45) and 104 Redhills → Island Ground (19:10).
 
 MTC trips also carry three columns from the day's live roster (19 October 2026),
 on the 31,322 trips whose first-stop time matched it exactly:
