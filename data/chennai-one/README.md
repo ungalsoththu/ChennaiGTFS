@@ -10,13 +10,14 @@ not merged into them.
 
 | Feed | Routes | Trips/day | Stops | Shape points | ZIP |
 |------|-------:|----------:|------:|-------------:|-----|
-| [`mtc/`](mtc) — MTC buses | 1,120 | 52,649 | 3,831 | 1,007,889 | [`chennai-one-mtc-gtfs.zip`](../chennai-one-mtc-gtfs.zip) |
+| [`mtc/`](mtc) — MTC buses | 1,135 | 51,743 | 3,834 | 1,020,604 | [`chennai-one-mtc-gtfs.zip`](../chennai-one-mtc-gtfs.zip) |
 | [`cmrl/`](cmrl) — CMRL Metro (Blue, Green, Yellow) | 4 | 749 + Yellow every 10–15 min | 51 | 5,047 | [`chennai-one-cmrl-gtfs.zip`](../chennai-one-cmrl-gtfs.zip) |
 | [`suburban/`](suburban) — Southern Railway suburban + MRTS | 753 | 576 Mon–Sat · 591 Sun | 105 | 160,847 | [`chennai-one-suburban-gtfs.zip`](../chennai-one-suburban-gtfs.zip) |
 
 Built from the Chennai One network snapshot published **17 October 2026** (app 3.6.0), with
 MTC route variants Chennai One lacks added from MTC's own commuter site (trips of
-22 November 2026, see [below](#mtc-variants-from-mtcs-commuter-site)) and AC trips timed to
+30 November 2026, see [below](#mtc-variants-from-mtcs-commuter-site)), the 8 routes MTC launched on
+1 December 2026 ([below](#mtc-routes-launched-1-december-2026)) and AC trips timed to
 MTC's own A/C timetable (28 September 2026, see [below](#mtc-ac-trips-from-mtcs-ac-timetable)); the feeds are valid
 to 31 December 2027 and will be refreshed when CUMTA publishes a new snapshot.
 
@@ -43,20 +44,20 @@ MTC publishes its A/C services schedule as a PDF
 2,803 rows, which are 2,693 departures on 47 routes (every 29A and 40H departure is printed twice).
 Each departure is matched to a trip with the same route and ends, nearest time first:
 
-- 2,261 AC trips run at MTC's minute (56 of them were moved to it);
-- 63 trips leaving at an AC departure's minute were relabelled `service_tier` AC;
-- 44 departures with no trip were added as copies of the route's trip between the same ends
+- 2,254 AC trips run at MTC's minute (28 of them were moved to it);
+- 66 trips leaving at an AC departure's minute were relabelled `service_tier` AC;
+- 43 departures with no trip were added as copies of the route's trip between the same ends
   (trip ids ending `-ACT<hhmm>`).
 
 Every AC trip has `vehicle_fuel` electric, because MTC has no diesel AC bus.
 
 Not every departure maps onto its own route:
 
-- 283 departures already run in this feed under another route number (for example, MTC's 102X Island Ground
+- 288 departures already run in this feed under another route number (for example, MTC's 102X Island Ground
   departures are on 102). They are left there.
-- 29 leave the same terminus at the same minute but end elsewhere.
-- 13 have no trip in the feed at all: 570 Island Ground → Koyambedu (10), 500P Cement Road → Chengalpet
-  (07:00, 16:45) and 104 Redhills → Island Ground (19:10).
+- 27 leave the same terminus at the same minute but end elsewhere.
+- 15 have no trip in the feed at all: 570 Island Ground → Koyambedu (10), 500P Cement Road → Chengalpet
+  (07:00, 07:25, 16:20, 16:45) and 104 Redhills → Island Ground (19:10).
 
 MTC trips also carry three columns from the day's live roster (19 October 2026),
 on the 31,322 trips whose first-stop time matched it exactly:
@@ -245,16 +246,36 @@ open yet.
 
 Chennai One does not carry every MTC working. MTC's own commuter site
 (commuter.mtcbusits.in) lists each route direction's stops and the trips run on it.
-With trips of 22 November 2026:
+With trips of 30 November 2026:
 
-- **Directions Chennai One lacks are added** as new workings: 962 workings and 4,473
-  trips, including 150 route numbers Chennai One does not have at all. Their
+- **Directions Chennai One lacks are added** as new workings: 998 workings and 3,439
+  trips, including route numbers Chennai One does not have at all. Their
   `shape_id`s start `shp_M`.
-- **Workings MTC now runs with a different stop pattern take MTC's stops** (1,980
+- **Workings MTC now runs with a different stop pattern take MTC's stops** (1,720
   workings); their trips and times are kept.
-- **965 lines were redrawn onto MTC's own published road path**, cut at the first and
+- **2,810 lines were redrawn onto MTC's own published road path**, cut at the first and
   last stop, where every stop lies on that path in running order. Workings whose stops
   do not fit MTC's path keep their routed line.
+
+### MTC routes launched 1 December 2026
+
+MTC launched 8 routes on 1 December 2026 (its posters, and the Transport Department's
+press note). None is on MTC's commuter site yet, so they come from the posters: 21A and 21B
+(deluxe electric), 5B, 21K, 49KX and 221K (AC electric), 78K and 47K (deluxe diesel); 16
+workings, 131 trips, ids `M99xxxx`.
+
+- **Stops** follow each poster's via list along stop-to-stop links that MTC's own running
+  directions use, so they only use stops MTC buses already serve.
+- **Run times** are MTC's scheduled times on those links.
+- **Departures** are the poster's, one trip each.
+- **Caveats:**
+  - 21A, 49KX, 78K and 47K print the same times at both ends. The return times are kept as
+    printed but are unverified.
+  - 221K's return column also names Sholinganallur; all its returns are entered from
+    Thiruporur.
+  - The new AC 5B (by Greenways Road) is a separate working beside the existing ordinary 5B.
+- **Replacement:** once MTC's commuter site lists a route, its own stop list and timetable
+  replace the traced one.
 
 ## Why these are separate files
 
