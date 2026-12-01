@@ -3830,3 +3830,6 @@ SM82bc0f76,Valluvar Kottamhigh Road,13.052620,80.241720
 SM7fc57735,Kundrathur Depot,12.980760,80.102780
 SM13283ba1,Vallalar Nagar Bus Terminus,13.103050,80.275270
 SM74254a27,Meenakshi Dental Hospital,13.051600,80.166410
+SM427991e5,Perungalathur Iraniyamman Temple,12.899560,80.091000
+SMee4ed260,Velachery Main Road,13.015470,80.225330
+SM1fa0286a,Kasthuribai Nagar Road,13.006710,80.251710
